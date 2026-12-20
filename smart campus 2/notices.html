@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notice Board | Smart Campus</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0d47a1 !important;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 10px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffdf70 !important;
+        }
+
+        /* Hero */
+        .notice-hero {
+            background: linear-gradient(135deg, #0d47a1, #2196f3);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .notice-hero h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .notice-hero p {
+            font-size: 17px;
+        }
+
+        /* Notice cards */
+        .notice-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .notice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .notice-card h4 {
+            color: #0d47a1;
+            font-weight: bold;
+        }
+
+        .notice-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .notice-category {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .exam {
+            background: #ffe0e0;
+            color: #c62828;
+        }
+
+        .event {
+            background: #e0f2f1;
+            color: #00796b;
+        }
+
+        .holiday {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .admission {
+            background: #e3e8ff;
+            color: #3949ab;
+        }
+
+        .important {
+            background: #fce4ec;
+            color: #ad1457;
+        }
+
+        /* Search */
+        .search-box {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #10243e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .notice-hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            Smart Campus
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About College</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="department.html">Departments</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="notices.html">Notice Board</a>
+                </li>
+
+                     <li class="nav-item">
+                    <a class="nav-link active" href="resources.html">
+                        Student Resources
+                    </a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" href="academic calendar.html">
+                        Academic Calendar
+                    </a>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="login2.html">Login</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="notice-hero">
+    <div class="container">
+        <h1>College Notice Board</h1>
+        <p>Stay updated with the latest college announcements.</p>
+    </div>
+</section>
+
+
+<!-- Notice Search -->
+<section class="container my-5">
+
+    <div class="search-box">
+        <input type="text"
+               id="noticeSearch"
+               class="form-control form-control-lg"
+               placeholder="Search notices...">
+    </div>
+
+</section>
+
+
+<!-- Notices -->
+<section class="container mb-5">
+
+    <div class="row g-4" id="noticeList">
+
+        <!-- Notice 1 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category exam">EXAMINATION</span>
+
+                <h4>Semester Examination Notice</h4>
+
+                <p>
+                    Students are requested to check the examination
+                    timetable and prepare accordingly.
+                </p>
+
+                <p class="notice-date">Date: 15 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Notice 2 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category event">COLLEGE EVENT</span>
+
+                <h4>Annual College Festival</h4>
+
+                <p>
+                    Students can participate in cultural activities,
+                    competitions and performances.
+                </p>
+
+                <p class="notice-date">Date: 18 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Notice 3 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category holiday">HOLIDAY</span>
+
+                <h4>College Holiday Announcement</h4>
+
+                <p>
+                    Please check the official academic calendar
+                    for the upcoming holiday schedule.
+                </p>
+
+                <p class="notice-date">Date: 20 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Notice 4 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category admission">ADMISSION</span>
+
+                <h4>Admission Information</h4>
+
+                <p>
+                    Students can contact the college office
+                    for admission-related information.
+                </p>
+
+                <p class="notice-date">Date: 10 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Notice 5 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category important">IMPORTANT</span>
+
+                <h4>Library Book Submission</h4>
+
+                <p>
+                    Students are requested to return borrowed
+                    library books before the announced deadline.
+                </p>
+
+                <p class="notice-date">Date: 12 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Notice 6 -->
+        <div class="col-md-6 col-lg-4 notice-item">
+            <div class="notice-card">
+
+                <span class="notice-category event">WORKSHOP</span>
+
+                <h4>Technical Workshop</h4>
+
+                <p>
+                    A technical workshop will be organised
+                    for students interested in new technologies.
+                </p>
+
+                <p class="notice-date">Date: 22 December 2026</p>
+
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    Read More
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults" class="text-center text-danger mt-4"
+       style="display:none;">
+        No notices found.
+    </p>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+    <p class="mb-0">
+        &copy; 2026 Smart Campus | All Rights Reserved
+    </p>
+</footer>
+
+
+<!-- Search JavaScript -->
+<script>
+    const searchInput = document.getElementById("noticeSearch");
+    const noticeItems = document.querySelectorAll(".notice-item");
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase();
+        let visibleCount = 0;
+
+        noticeItems.forEach(function (item) {
+
+            const noticeText = item.textContent.toLowerCase();
+
+            if (noticeText.includes(searchText)) {
+                item.style.display = "";
+                visibleCount++;
+            } else {
+                item.style.display = "none";
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+</script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

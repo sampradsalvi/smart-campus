@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Smart Campus</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fa;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #102b50;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .nav-link:hover {
+            color: #9ed4ff !important;
+        }
+
+        .login-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+        }
+
+        .login-card h2 {
+            color: #102b50;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .login-card p {
+            text-align: center;
+            color: #777;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px;
+            border-radius: 7px;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #0d6efd;
+            color: white;
+            padding: 11px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background: #084db5;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register-link a {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #102b50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="home page.html">
+            Smart Campus
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="departments.html">Departments</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="notices.html">Notices</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="academic calendar.html">Calendar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="resources.html">Resources</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="login2.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Login Section -->
+<section class="login-section">
+
+    <div class="login-card">
+
+        <h2>Welcome Back!</h2>
+        <p>Login to your Smart Campus account</p>
+
+        <form id="loginForm">
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-control"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Login As</label>
+                <select id="role" class="form-select" required>
+                    <option value="">Select your role</option>
+                    <option value="Student">Student</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Administrator">Administrator</option>
+                </select>
+            </div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="remember">
+                <label class="form-check-label" for="remember">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+            <div id="message" class="message"></div>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="resister.html">Register Here</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p class="mb-0">
+        © 2026 Smart Campus | All Rights Reserved
+    </p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const role = document.getElementById("role").value;
+        const message = document.getElementById("message");
+
+        // Demo login only
+        if (
+            email === "student@smartcampus.com" &&
+            password === "Campus@123" &&
+            role === "Student"
+        ) {
+            sessionStorage.setItem("campusUser", email);
+            sessionStorage.setItem("campusRole", role);
+
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+
+            // Dashboard page will be created next.
+            setTimeout(function() {
+                window.location.href = "dashboard.html";
+            }, 800);
+
+        } else {
+            message.style.color = "red";
+            message.textContent = "Invalid login details. Please try again.";
+        }
+    });
+</script>
+
+</body>
+</html>
